@@ -19,5 +19,6 @@ void CLI::run(int argc, char* argv[]) {
         }
 
         cout << "you entered : " << input << endl;
+        cout<<endl;
     }
 }
