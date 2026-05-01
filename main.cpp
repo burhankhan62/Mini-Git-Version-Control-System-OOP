@@ -7,6 +7,7 @@
 #include "commands/CommitCommand.h"
 #include "commands/StatusCommand.h"
 #include "commands/LogCommand.h"
+#include "utils/Helpers.h"
 
 using namespace std;
 
@@ -53,12 +54,7 @@ else if (command == "commit") {
     }
 
     // Join all arguments into one message
-    string message = "";
-    for (int i = 2; i < argc; i++) {
-        message += argv[i];
-        if (i != argc - 1)
-            message += " ";
-    }
+string message = Helpers::joinArgs(argc, argv, 2);
 
     CommitCommand cmd(message);
     cmd.execute();

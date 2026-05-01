@@ -2,6 +2,8 @@
 #include "../storage/FileSystem.h"
 #include "../core/Index.h"
 #include "../core/Commit.h"
+#include "../utils/Constants.h"
+#include "../utils/Logger.h"
 
 #include <iostream>
 #include <filesystem>
@@ -12,7 +14,7 @@ namespace fs = std::filesystem;
 // 🔹 Constructor
 Repository::Repository(const string& basePath) {
     dataPath = basePath;
-    repoPath = dataPath + "/.minigit";
+    repoPath = Constants::GIT_DIR;
 }
 
 // 🔹 Check if repo exists
@@ -45,7 +47,7 @@ void Repository::init() {
 // 🔹 ADD
 void Repository::add(const string& filePath) {
     if (!repoExists()) {
-        cout << "Error: Repository not initialized. Run 'minigit init'\n";
+       Logger::error("Repository not initialized");
         return;
     }
 

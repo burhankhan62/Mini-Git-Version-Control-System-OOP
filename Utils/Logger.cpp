@@ -1,12 +1,16 @@
-#include<iostream>
-#include "logger.h"
+#include "Logger.h"
+#include <iostream>
+
 using namespace std;
-void logger::information(string message){
-    cout<<"INFORMATION: "<<message<<endl;
+
+void Logger::info(const string& message) {
+    cout << "[INFO] " << message << endl;
 }
-void logger::error(string message){
-    cout<<"ERROR: "<<message<<endl;
+
+void Logger::error(const string& message) {
+    cout << "[ERROR] " << message << endl;
 }
-void logger::success(string message){
-    cout<<"SUCCESS: "<<message<<endl;
+
+void Logger::success(const string& message) {
+    cout << "[SUCCESS] " << message << endl;
 }
