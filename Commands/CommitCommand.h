@@ -1,16 +1,17 @@
-#ifndef CommitCommand_h
-#define CommitCommand_h
+#ifndef COMMITCOMMAND_H
+#define COMMITCOMMAND_H
 
-#include "command.h"
+#include "Command.h"
+#include "../core/Repository.h"
 #include <string>
-using namespace std;
 
-class CommitCommand : public command {
+class CommitCommand : public Command {
 private:
-    string message;
+    Repository repo;
+    std::string message;
 
 public:
-    CommitCommand(string msg);
+    CommitCommand(const std::string& msg);
     void execute() override;
 };
 

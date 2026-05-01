@@ -1,16 +1,9 @@
-#include <iostream>
 #include "CommitCommand.h"
 
-using namespace std;
-
-// constructor
-CommitCommand::CommitCommand(string msg) {
+CommitCommand::CommitCommand(const std::string& msg) {
     message = msg;
 }
 
-// execute commit
 void CommitCommand::execute() {
-    cout << "[SUCCESS] Commit created: " << message << endl;
-
-    
+    repo.commit(message);
 }

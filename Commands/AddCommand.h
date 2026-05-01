@@ -1,14 +1,18 @@
-#ifndef AddCommand_h
-#define AddCommand_h
-#include<string>
-#include<vector>
-#include "command.h"
-using namespace std;
-class AddCommand:public command{
-    private:
-    string filename;
-    public:
-    AddCommand(string file);
+#ifndef ADDCOMMAND_H
+#define ADDCOMMAND_H
+
+#include "Command.h"
+#include "../core/Repository.h"
+#include <string>
+
+class AddCommand : public Command {
+private:
+    Repository repo;
+    std::string filePath;
+
+public:
+    AddCommand(const std::string& path);
     void execute() override;
 };
+
 #endif

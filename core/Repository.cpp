@@ -45,45 +45,48 @@ void Repository::init() {
 // 🔹 ADD
 void Repository::add(const string& filePath) {
     if (!repoExists()) {
-        cout << "Repository not initialized. Run init first.\n";
+        cout << "Error: Repository not initialized. Run 'minigit init'\n";
+        return;
+    }
+
+    if (!fs::exists(filePath)) {
+        cout << "Error: File '" << filePath << "' does not exist.\n";
         return;
     }
 
     Index index(repoPath + "/index");
-
-    if (!fs::exists(filePath)) {
-        cout << "File does not exist.\n";
-        return;
-    }
-
     index.addFile(filePath);
+
     cout << "Added: " << filePath << endl;
 }
 
 // 🔹 COMMIT
 void Repository::commit(const string& message) {
     if (!repoExists()) {
-        cout << "Repository not initialized.\n";
+        cout << "Error: Repository not initialized.\n";
+        return;
+    }
+
+    if (message.empty()) {
+        cout << "Error: Commit message cannot be empty.\n";
         return;
     }
 
     Index index(repoPath + "/index");
-    vector<string> stagedFiles = index.getStagedFiles();
+    vector<string> files = index.getStagedFiles();
 
-    if (stagedFiles.empty()) {
+    if (files.empty()) {
         cout << "Nothing to commit.\n";
         return;
     }
 
-    Commit commit(message, stagedFiles);
+    Commit commit(message, files);
 
-    // Save commit object
     string commitData = commit.serialize();
-    string commitPath = repoPath + "/objects/" + commit.getId();
+    string path = repoPath + "/objects/" + commit.getId();
 
-    FileSystem::writeFile(commitPath, commitData);
+    FileSystem::writeFile(path, commitData);
 
-    // Clear staging area
     index.clear();
 
     cout << "Committed successfully.\n";
@@ -92,7 +95,7 @@ void Repository::commit(const string& message) {
 // 🔹 STATUS
 void Repository::status() const {
     if (!repoExists()) {
-        cout << "Repository not initialized.\n";
+        cout << "Error: Repository not initialized.\n";
         return;
     }
 

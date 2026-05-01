@@ -1,8 +1,10 @@
-#ifndef command_h
-#define command_h
-class command{
-    public:
-    virtual void execute()=0;
-    virtual ~command(){}
+#ifndef COMMAND_H
+#define COMMAND_H
+
+class Command {
+public:
+    virtual void execute() = 0;
+    virtual ~Command() {}
 };
+
 #endif

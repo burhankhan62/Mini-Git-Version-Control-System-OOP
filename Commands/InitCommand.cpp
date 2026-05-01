@@ -1,6 +1,5 @@
-#include<iostream>
-#include "command.h"
-using namespace std;
-void command::execute(){
-    cout<<"SUCCESS MINIGIT REPOSITORY INITIALIZED"<<endl;
+#include "InitCommand.h"
+
+void InitCommand::execute() {
+    repo.init();
 }
