@@ -13,7 +13,7 @@ using namespace std;
 
 int main(int argc, char* argv[]) {
 
-    // 🔹 No command provided
+    // No command provided
     if (argc < 2) {
         cout << "Usage: minigit <command>\n";
         cout << "Commands:\n";
@@ -27,13 +27,13 @@ int main(int argc, char* argv[]) {
 
     string command = argv[1];
 
-    // 🔹 INIT
+    // INIT
     if (command == "init") {
         InitCommand cmd;
         cmd.execute();
     }
 
-    // 🔹 ADD
+    // ADD
     else if (command == "add") {
         if (argc < 3) {
             cout << "Usage: minigit add <file>\n";
@@ -45,8 +45,8 @@ int main(int argc, char* argv[]) {
         cmd.execute();
     }
 
-    // 🔹 COMMIT
-   // 🔹 COMMIT
+    //  COMMIT
+   // COMMIT
 else if (command == "commit") {
     if (argc < 3) {
         cout << "Usage: minigit commit <message>\n";
@@ -60,19 +60,19 @@ string message = Helpers::joinArgs(argc, argv, 2);
     cmd.execute();
 }
 
-    // 🔹 STATUS
+    // STATUS
     else if (command == "status") {
         StatusCommand cmd;
         cmd.execute();
     }
 
-    // 🔹 LOG
+    //  LOG
     else if (command == "log") {
         LogCommand cmd;
         cmd.execute();
     }
 
-    // 🔹 INVALID COMMAND
+    //  INVALID COMMAND
     else {
         cout << "Unknown command: " << command << endl;
     }
