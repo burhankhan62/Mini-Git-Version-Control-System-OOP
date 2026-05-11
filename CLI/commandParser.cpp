@@ -1,13 +1,29 @@
-#include<iostream>
-#include<sstream>
 #include "commandParser.h"
+#include <iostream>
+#include <sstream>
+
 using namespace std;
-void commandparser::parser(string input){
-    string command;
-    string argument;
+
+void commandparser::parse(string input) {
+    command = "";
+    argument = "";
+
     stringstream ss(input);
-    ss>>command;
-    getline(ss,argument);
-    cout<<"command: "<<command<<endl;
-    cout<<"argument: "<<argument<<endl;
+    ss >> command;
+
+    // Everything after the command is the argument
+    if (getline(ss, argument)) {
+        // Remove leading space
+        if (!argument.empty() && argument[0] == ' ') {
+            argument = argument.substr(1);
+        }
+    }
+}
+
+string commandparser::getCommand() const {
+    return command;
+}
+
+string commandparser::getArgument() const {
+    return argument;
 }

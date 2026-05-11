@@ -1,14 +1,20 @@
-#ifndef commandParser_h
-#define commandParser_h
+#ifndef COMMANDPARSER_H
+#define COMMANDPARSER_H
+
 #include <string>
-using namespace std;
-class commandparser{
-    public:
-    void parser(string input);
+
+class commandparser {
+public:
+    // Parse a raw string input into command + argument
+    void parse(std::string input);
+
+    // Getters
+    std::string getCommand() const;
+    std::string getArgument() const;
+
+private:
+    std::string command;
+    std::string argument;
 };
-
-
-
-
 
 #endif
